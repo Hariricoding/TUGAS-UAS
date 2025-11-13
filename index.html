@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Surat Al-Qur'an</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Scheherazade&display=swap");
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #0f2027 0%,
+          #203a43 50%,
+          #2c5364 100%
+        );
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .main-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      h2 {
+        color: #1a3a52;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .search-container {
+        position: relative;
+        margin-bottom: 2rem;
+      }
+
+      #searchBox {
+        border: 2px solid #2c5364;
+        border-radius: 50px;
+        padding: 12px 24px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(44, 83, 100, 0.2);
+      }
+
+      #searchBox:focus {
+        border-color: #1a3a52;
+        box-shadow: 0 6px 20px rgba(26, 58, 82, 0.4);
+        transform: translateY(-2px);
+        outline: none;
+      }
+
+      .input-group-text {
+        background: linear-gradient(135deg, #1a3a52, #2c5364);
+        border: none;
+        border-radius: 0 50px 50px 0;
+        padding: 0 24px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+      }
+
+      .card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #1a3a52, #2c5364, #4a7c8f);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(26, 58, 82, 0.3);
+      }
+
+      .card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .card-title {
+        color: #1a3a52;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        font-size: 1.1rem;
+      }
+
+      .card-text {
+        color: #5a7a8a;
+        font-size: 0.9rem;
+      }
+
+      .detail-btn {
+        background: linear-gradient(135deg, #1a3a52, #2c5364);
+        border: none;
+        border-radius: 25px;
+        padding: 8px 24px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .detail-btn::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+        z-index: -1;
+      }
+
+      .detail-btn:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .detail-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(26, 58, 82, 0.4);
+      }
+
+      .detail-btn:active {
+        transform: scale(0.95);
+      }
+
+      .modal-header {
+        background: linear-gradient(135deg, #1a3a52, #2c5364);
+        border: none;
+      }
+
+      .modal-content {
+        border-radius: 20px;
+        overflow: hidden;
+        border: none;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .font-arabic {
+        font-family: "Scheherazade", serif;
+        font-size: 1.8rem;
+        line-height: 2.5;
+        color: #1a3a52;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .ayat-container {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 1rem;
+        border-left: 4px solid #2c5364;
+        transition: all 0.3s ease;
+      }
+
+      .ayat-container:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(26, 58, 82, 0.2);
+      }
+
+      #namaSurat {
+        color: #1a3a52;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+
+      #artiSurat {
+        text-align: center;
+        color: #5a7a8a;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+      }
+
+      .surat-item {
+        animation: fadeInUp 0.5s ease forwards;
+        opacity: 0;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+      }
+
+      .surat-item:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .surat-item:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .surat-item:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .surat-item:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .surat-item:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .surat-item:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+
+      .close {
+        opacity: 0.8;
+        transition: all 0.3s ease;
+      }
+
+      .close:hover {
+        opacity: 1;
+        transform: rotate(90deg);
+      }
+
+      hr {
+        border-top: 2px solid #e9ecef;
+      }
+
+      .footer {
+        background: linear-gradient(135deg, #0f2027 0%, #1a3a52 100%);
+        color: white;
+        padding: 2rem 0;
+        margin-top: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #4a7c8f, transparent);
+        animation: shimmer 3s infinite;
+      }
+
+      @keyframes shimmer {
+        to {
+          left: 100%;
+        }
+      }
+
+      .footer-brand {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: 3px;
+        background: linear-gradient(135deg, #fff, #4a7c8f);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 5px rgba(74, 124, 143, 0.5));
+        }
+        50% {
+          filter: drop-shadow(0 0 15px rgba(74, 124, 143, 0.8));
+        }
+      }
+
+      .footer-tagline {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .footer-copyright {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+        margin-top: 1rem;
+      }
+
+      .footer-divider {
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #4a7c8f, transparent);
+        margin: 1rem auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="main-container">
+        <h2 class="text-center mb-4">📖 Daftar Surat Al-Qur'an</h2>
+
+        <!-- Pencarian -->
+        <div class="search-container">
+          <div class="input-group">
+            <input
+              type="text"
+              id="searchBox"
+              class="form-control"
+              placeholder="🔍 Cari surat... (misal: Al-Baqarah)"
+            />
+            <div class="input-group-append">
+              <span class="input-group-text text-white">Cari</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="surat-list" class="row"></div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="footer-brand">OTKAY</div>
+        <div class="footer-divider"></div>
+        <p class="footer-tagline">Al-Qur'an Digital Platform</p>
+        <p class="footer-copyright">© 2025 OTKAY. All Rights Reserved.</p>
+      </div>
+    </div>
+
+    <!-- Modal Detail Surat -->
+    <div
+      class="modal fade"
+      id="detailModal"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="detailModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header text-white">
+            <h5 class="modal-title" id="detailModalLabel">Detail Surat</h5>
+            <button
+              type="button"
+              class="close text-white"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <h4 id="namaSurat"></h4>
+            <p id="artiSurat" class="font-italic"></p>
+            <hr />
+            <div id="ayatList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let daftarSurat = [];
+
+      // Ambil daftar surat dari API
+      $.ajax({
+        type: "GET",
+        url: "https://equran.id/api/v2/surat",
+        success: function (response) {
+          daftarSurat = response.data;
+          tampilkanSurat(daftarSurat);
+        },
+      });
+
+      // Fungsi untuk menampilkan daftar surat
+      function tampilkanSurat(data) {
+        $("#surat-list").html("");
+        data.forEach((surat) => {
+          $("#surat-list").append(`
+          <div class="col-md-4 mb-3 surat-item">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">${surat.namaLatin} (${surat.nama})</h5>
+                <p class="card-text">Surat ke-${surat.nomor} | ${surat.jumlahAyat} ayat</p>
+                <button class="btn btn-primary detail-btn" data-id="${surat.nomor}">Lihat Detail</button>
+              </div>
+            </div>
+          </div>
+        `);
+        });
+
+        // Event tombol detail
+        $(".detail-btn").on("click", function () {
+          let id = $(this).data("id");
+          $.ajax({
+            type: "GET",
+            url: `https://equran.id/api/v2/surat/${id}`,
+            success: function (detail) {
+              let surat = detail.data;
+              $("#namaSurat").text(`${surat.namaLatin} (${surat.nama})`);
+              $("#artiSurat").text(`Arti: ${surat.arti}`);
+              $("#ayatList").html("");
+
+              surat.ayat.forEach((a) => {
+                $("#ayatList").append(`
+                <div class="ayat-container">
+                  <h5 class="text-right font-arabic">${a.teksArab}</h5>
+                  <p><strong>Terjemahan:</strong> ${a.teksIndonesia}</p>
+                </div>
+              `);
+              });
+
+              $("#detailModal").modal("show");
+            },
+          });
+        });
+      }
+
+      // Fitur pencarian
+      $("#searchBox").on("input", function () {
+        let keyword = $(this).val().toLowerCase();
+        let hasil = daftarSurat.filter(
+          (surat) =>
+            surat.namaLatin.toLowerCase().includes(keyword) ||
+            surat.nama.toLowerCase().includes(keyword)
+        );
+        tampilkanSurat(hasil);
+      });
+    </script>
+  </body>
+</html>
